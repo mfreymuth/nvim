@@ -127,6 +127,11 @@ do
   -- Enable break indent
   vim.o.breakindent = true
 
+  -- Indent with 4 spaces by default (guess-indent, ftplugins and formatters override per file/language)
+  vim.o.expandtab = true
+  vim.o.shiftwidth = 4
+  vim.o.tabstop = 4
+
   -- Enable undo/redo changes even after closing and reopening a file
   vim.o.undofile = true
 
@@ -423,7 +428,8 @@ do
   -- change the command under that to load whatever the name of that colorscheme is.
   --
   -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
-  -- Using Neovim's built-in default colorscheme (Ghostty theme: "Nvim Dark").
+  -- Built-in catppuccin: Mocha on a dark background, Latte on a light one (Ghostty theme: "Catppuccin Mocha").
+  vim.cmd.colorscheme 'catppuccin'
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
@@ -836,17 +842,7 @@ do
   vim.pack.add { gh 'stevearc/conform.nvim' }
   require('conform').setup {
     notify_on_error = false,
-    format_on_save = function(bufnr)
-      -- Format on save for every filetype, except the ones listed here:
-      local disabled_filetypes = {
-        -- c = true,
-      }
-      if disabled_filetypes[vim.bo[bufnr].filetype] then
-        return nil
-      else
-        return { timeout_ms = 500 }
-      end
-    end,
+    format_on_save = { timeout_ms = 500 }, -- every filetype
     default_format_opts = {
       lsp_format = 'fallback', -- Use external formatters if configured below, otherwise use LSP formatting. Set to `false` to disable LSP formatting entirely.
     },

@@ -1,33 +1,54 @@
 # nvim
 
 Personal Neovim configuration for Cloud/DevOps engineering and software development.
-Based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim).
+Based on [kickstart.nvim](https://github.com/nvim-lua/kickstart.nvim), using the built-in
+plugin manager `vim.pack`.
 
 ## Prerequisites
 
-- [Neovim](https://neovim.io/) >= 0.11
-- git, make, unzip
-- [ripgrep](https://github.com/BurntSushi/ripgrep) (for Telescope grep)
+- [Neovim](https://neovim.io/) >= 0.12
+- git, make, unzip, a C compiler (Xcode Command Line Tools on macOS)
+- [ripgrep](https://github.com/BurntSushi/ripgrep) (Telescope grep)
+- [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter) (compiles treesitter parsers)
+- node (Mason installs bash, JSON, YAML and TypeScript servers with npm)
+- go (Mason installs gopls, goimports and delve with `go install`)
+- Python >= 3.10 (basedpyright), Java >= 25 (jdtls)
 - A [Nerd Font](https://www.nerdfonts.com/) (optional, for icons)
 
-Everything else (LSP servers, formatters, linters, treesitter parsers) is
-installed automatically on first launch via Mason and Lazy.
+On macOS:
+
+```bash
+brew install neovim ripgrep tree-sitter-cli node go
+```
+
+Plugins, LSP servers, formatters and treesitter parsers are installed automatically
+on first launch by `vim.pack` and Mason.
 
 ## Languages
 
-LSP, formatting, and linting are pre-configured for:
+One LSP server per language, which also formats on save:
 
-Go, Lua, C/C++, Terraform, YAML, JSON, Bash, Docker, Markdown
+| Language   | Server                          |
+| ---------- | ------------------------------- |
+| Go         | gopls (+ goimports)             |
+| Python     | basedpyright + ruff             |
+| Lua        | lua_ls + stylua                 |
+| C/C++      | clangd                          |
+| Java       | jdtls                           |
+| TypeScript | ts_ls                           |
+| Terraform  | terraformls + tflint            |
+| YAML, JSON | yamlls, jsonls                  |
+| Bash       | bashls (shellcheck, shfmt)      |
+| Docker     | docker_language_server          |
+| Markdown   | marksman                        |
 
 ## Structure
 
 ```
-init.lua                  -- Lazy.nvim bootstrap + module loading
-lua/custom/options.lua    -- Vim settings (leader key, UI, search, etc.)
-lua/custom/keymaps.lua    -- Keymaps and diagnostic config
-lua/custom/autocmds.lua   -- Autocommands
-lua/custom/plugins/       -- Plugin specs (auto-imported by lazy.nvim)
-lua/kickstart/plugins/    -- Upstream kickstart plugin configs
+init.lua                  -- kickstart config with personal settings (options, keymaps, plugins, LSP)
+nvim-pack-lock.json       -- plugin versions pinned by vim.pack
+lua/custom/plugins/       -- personal plugins, every file is loaded (harpoon)
+lua/kickstart/plugins/    -- upstream kickstart optional plugins (debug, lint, ...)
 ```
 
 ## Install
@@ -37,11 +58,11 @@ git clone git@github.com:mfreymuth/nvim.git ~/.config/nvim
 nvim
 ```
 
-Open Neovim and wait for plugins and tools to install.
+Confirm the plugin install prompt, then wait for Mason to install the tools.
 
 ## Useful commands
 
-- `:checkhealth` — verify config, LSP, plugins, and external deps
-- `:checkhealth lsp` — show attached LSP clients (replaces old `:LspInfo`)
-- `:Lazy` — manage plugins
-- `:Mason` — manage LSP servers, formatters, and linters
+- `:checkhealth`: verify config, LSP, plugins, and external deps
+- `:checkhealth lsp`: show attached LSP clients
+- `:lua vim.pack.update()`: update plugins
+- `:Mason`: manage LSP servers and formatters
