@@ -64,5 +64,7 @@ Confirm the plugin install prompt, then wait for Mason to install the tools.
 
 - `:checkhealth`: verify config, LSP, plugins, and external deps
 - `:checkhealth lsp`: show attached LSP clients
-- `:lua vim.pack.update()`: update plugins
+- `:packupdate`: update plugins (review, then `:w` to apply or `:q` to cancel)
+- `:packdel <name>`: remove a plugin from disk (after removing its `vim.pack.add`)
+- `:restart`: restart Neovim after a config change
 - `:Mason`: manage LSP servers and formatters
